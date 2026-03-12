@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - Spotify</title>
+    <link rel="stylesheet" href="../home/styles.css">
+    <link rel="stylesheet" href="search.css">
+</head>
+<body>
+    <div id="main-app">
+        <!-- Top Search Bar -->
+        <header class="search-header">
+            <div class="search-bar-container">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="What do you want to listen to?">
+                <button id="clearSearch" class="clear-btn" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search Results Container (Hidden by default) -->
+        <div id="searchResults" class="search-results" style="display: none;">
+            <div class="main-content">
+                <h2 class="section-title">Top result</h2>
+                <div id="topResult" class="top-result-container"></div>
+                
+                <h2 class="section-title">Songs</h2>
+                <div id="songResults" class="song-results"></div>
+                
+                <h2 class="section-title">Artists</h2>
+                <div id="artistResults" class="scroll-container"></div>
+            </div>
+        </div>
+
+        <!-- Browse All Section (Default view) -->
+        <div id="browseSection" class="main-content">
+            <h2 class="section-title">Browse all</h2>
+            
+            <div class="category-grid">
+                <div class="category-card" style="background-color: #8E2DE2;">
+                    <h3>Punjabi</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf3a5eeabce821f4930f2ec8e8" alt="Punjabi">
+                </div>
+                <div class="category-card" style="background-color: #E13300;">
+                    <h3>Bollywood</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005cafa58664ef7a9c4d0862545616" alt="Bollywood">
+                </div>
+                <div class="category-card" style="background-color: #1E3264;">
+                    <h3>Rock</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005cafab0896e2d8e32d8f9dc5e8bb" alt="Rock">
+                </div>
+                <div class="category-card" style="background-color: #DC148C;">
+                    <h3>Pop</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf9e795349d4cca960adb8be15" alt="Pop">
+                </div>
+                <div class="category-card" style="background-color: #B49BC8;">
+                    <h3>Indie</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf89a5b5829c9b16c7914bcbcf" alt="Indie">
+                </div>
+                <div class="category-card" style="background-color: #148A08;">
+                    <h3>Hip-Hop</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf62053670a6e11accb6b59978" alt="Hip-Hop">
+                </div>
+                <div class="category-card" style="background-color: #503750;">
+                    <h3>R&B</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf98d5dc28e157c15d5bb8f884" alt="R&B">
+                </div>
+                <div class="category-card" style="background-color: #777777;">
+                    <h3>Electronic</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf7e2cc6c8b89ac2e79ae66656" alt="Electronic">
+                </div>
+                <div class="category-card" style="background-color: #E8115B;">
+                    <h3>Dance</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf10c42099eec6fafa8c5d9d2b" alt="Dance">
+                </div>
+                <div class="category-card" style="background-color: #191414;">
+                    <h3>Workout</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005cafa7d23d8c8795a6e5f8c10e20" alt="Workout">
+                </div>
+                <div class="category-card" style="background-color: #8D67AB;">
+                    <h3>Chill</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf0665b87dc3b2a36f4cc6bc85" alt="Chill">
+                </div>
+                <div class="category-card" style="background-color: #E61E32;">
+                    <h3>Romance</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf2eb25a1c93d79c2a4422de28" alt="Romance">
+                </div>
+                <div class="category-card" style="background-color: #FF6347;">
+                    <h3>Party</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf9266dfc964c5c57e77b5e3b2" alt="Party">
+                </div>
+                <div class="category-card" style="background-color: #509BF5;">
+                    <h3>Sad</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf3c3399f5e9e8a3f7b4e2d5c9" alt="Sad">
+                </div>
+                <div class="category-card" style="background-color: #BA5D07;">
+                    <h3>Country</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf88e85fc0469c2eeaeb66c8ff" alt="Country">
+                </div>
+                <div class="category-card" style="background-color: #477D95;">
+                    <h3>Jazz</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf234589fbb42abf6e600e8700" alt="Jazz">
+                </div>
+                <div class="category-card" style="background-color: #B06239;">
+                    <h3>Classical</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005cafe0c4d4ce3e1af1f8d6fc1e86" alt="Classical">
+                </div>
+                <div class="category-card" style="background-color: "#0D73EC;">
+                    <h3>Podcasts</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf7ebdade1c3c84a4acce5de00" alt="Podcasts">
+                </div>
+                <div class="category-card" style="background-color: #27856A;">
+                    <h3>Discover</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf7f9c36bf8c31e2c04f2d8ec0" alt="Discover">
+                </div>
+                <div class="category-card" style="background-color: #8D67AB;">
+                    <h3>Latest Hindi</h3>
+                    <img src="https://i.scdn.co/image/ab67fb8200005caf1f3e60c0e90c3e4d8e1c8e9e" alt="Latest Hindi">
+                </div>
+            </div>
+        </div>
+
+        <!-- Spacing for bottom nav -->
+        <div style="height: 80px;"></div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="../home/index.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="search.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <span>Search</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/>
+                </svg>
+                <span>Your Library</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                <span>Create</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="search.js"></script>
+</body>
+</html>
